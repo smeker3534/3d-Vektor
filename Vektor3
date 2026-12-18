@@ -1,0 +1,74 @@
+import math
+class Vector3(): #Als erstes erstellt ihr eine klasse
+    def __init__(self, x, y, z): #danach erzeugt ihr eine funktion die ihre werte definiert.
+        self.x=x
+        self.y=y
+        self.z=z
+
+    # als drittes müsst ihr die grundrechenarten definieren, damit ihr die vektoren auch addieren, subtrahieren, multiplizieren und dividieren könnt.
+    
+    def __add__(self, other):
+        return Vector3(self.x + other.x, self.y + other.y, self.z + other.z) #addition ist ganz simple, ihr addiert einfach die x, y, z werte der beiden vektoren.
+    def __sub__(self, other):
+        return Vector3(self.x - other.x, self.y - other.y, self.z - other.z) #subtraktion ist genauso einfach, ihr subtrahiert einfach die x, y, z werte der beiden vektoren.
+    def __mul__(self, other):
+        return Vector3(self.x * other.x, self.y * other.y, self.z * other.z) #multiplikation ist auch einfach, ihr multipliziert einfach die x, y, z werte der beiden vektoren.
+    def __truediv__(self, other):
+        return Vector3(self.x / other.x, self.y / other.y, self.z / other.z) #division geht gleich nur mit / statt *.
+
+    #jetzt muss man nur so machen damit wenn der vektor rechts steht es auch funktioniert eigentlich das gleiche nur mit leicht anderen namen.
+
+    def __radd__(self, other):
+        return Vector3(self.x + other, self.y + other, self.z + other)
+    def __rsub__(self, other):
+        return Vector3(other - self.x, other - self.y, other - self.z)
+    def __rmul__(self, other):
+        return Vector3(self.x * other, self.y * other, self.z * other)
+    def __rtruediv__(self, other):
+        return Vector3(other / self.x, other / self.y, other / self.z)
+
+    # und nun machen wir so dass wir die vektoren auch vergleichen können
+    def __eq__(self, other): # definiert funktion equal die zum vergleichen dient
+        return self.x == other.x and self.y == other.y and self.z == other.z
+    def __ne__(self, other): # definiert funktion not equal die zum vergleichen dient die das gegenteil von equal ist.
+        return self.x != other.x or self.y != other.y or self.z != other.z
+
+    # danach kommen sonstige nützliche noch in python integrierte funktionen
+
+    def __abs__(self): # definiert funktion abs die den betrag des vektors berechnet
+        return (self.x ** 2 + self.y ** 2 + self.z ** 2) ** 0.5
+    def __neg__(self): # definiert funktion neg die den vektor negiert
+        return Vector3(-self.x, -self.y, -self.z)
+    def __matmul__(self, other): # definiert funktion matmul die den vektor mit einer matrix multipliziert
+        return Vector3(self.x * other[0][0] + self.y * other[1][0] + self.z * other[2][0], self.x * other[0][1] + self.y * other[1][1] + self.z * other[2][1], self.x * other[0][2] + self.y * other[1][2] + self.z * other[2][2])
+    def __getitem__(self, index):
+        if index == 0:
+            return self.x
+        elif index == 1:
+            return self.y
+        elif index == 2:
+            return self.z
+        raise IndexError("Vector3 index out of range")
+
+    # jetzt kommen spezialisiert funktionen für vektoren die nicht in python integriert sind.
+
+    def normalize(self): # definiert funktion normalize die den vektor normalisiert
+        length = abs(self)
+        if length == 0:
+            return Vector3(0, 0, 0)
+        return Vector3(self.x / length, self.y / length, self.z / length)
+    def dot(self, other): # berechnet das Skalarprodukt des Vektors mit einem anderen Vektor
+        return self.x * other.x + self.y * other.y + self.z * other.z
+    def distance(self, other): # definiert funktion distance die den abstand zwischen zwei vektoren berechnet
+        return abs(self - other)
+    
+    
+    
+    # als letztes müsst ihr definieren wie der vektor ausgegeben wird, damit ihr ihn auch sehen könnt.
+
+    def __repr__(self):
+        return f"Vector3({self.x}, {self.y}, {self.z})"
+if Vector3(1,2,3)==Vector3(1,2,3): #jetzt könnt ihr die vektoren vergleichen und es wird euch true oder false ausgegeben.
+    print("Die Vektoren sind gleich")
+print(Vector3(1, 2, 3) / Vector3(3, 4, 5)) #jetzt könnt ihr die vektoren addieren und es wird euch der neue vektor ausgegeben.
+print (Vector3(1, 2, 3) @ [[1, 2, 3], [4, 5, 6], [7, 8, 9]]) #jetzt könnt ihr die vektoren mit einer matrix multiplizieren und es wird euch der neue vektor ausgegeben.-
